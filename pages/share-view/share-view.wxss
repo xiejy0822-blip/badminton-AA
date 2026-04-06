@@ -1,0 +1,69 @@
+/* pages/share-view/share-view.wxss */
+.container { min-height: 100vh; background: #f0fdf4; padding-top: 0; }
+
+/* 错误 / 加载状态 */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 60rpx;
+  text-align: center;
+}
+.error-icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.error-title { font-size: 36rpx; font-weight: 700; color: #374151; margin-bottom: 16rpx; }
+.error-hint { font-size: 26rpx; color: #9ca3af; line-height: 1.6; }
+
+/* 顶部品牌栏 */
+.brand-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 40rpx 40rpx 60rpx;
+  background: linear-gradient(135deg, #10b981, #0d9488);
+}
+.brand-icon { font-size: 56rpx; }
+.brand-name { font-size: 32rpx; font-weight: 700; color: #fff; display: block; }
+.brand-sub { font-size: 24rpx; color: rgba(255,255,255,0.8); display: block; }
+
+/* 英雄卡片 */
+.hero-card {
+  margin-top: -40rpx;
+  text-align: center;
+  padding: 48rpx 40rpx 36rpx;
+}
+.date-text { font-size: 32rpx; font-weight: 700; color: #111827; display: block; margin-bottom: 8rpx; }
+.note-text { font-size: 26rpx; color: #6b7280; display: block; margin-bottom: 24rpx; }
+.total-box { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
+.total-label { font-size: 24rpx; color: #059669; display: block; }
+.total-value { font-size: 72rpx; font-weight: 900; color: #047857; display: block; }
+.meta-row { display: flex; justify-content: center; gap: 40rpx; }
+.meta-item { font-size: 26rpx; color: #6b7280; }
+
+/* 费用明细 */
+.section-title-text { font-size: 30rpx; font-weight: 700; color: #1f2937; display: block; margin-bottom: 24rpx; }
+.cost-row { display: flex; align-items: flex-start; justify-content: space-between; padding: 24rpx 0; border-bottom: 1rpx solid #f3f4f6; }
+.cost-row:last-child { border-bottom: none; }
+.cost-left { display: flex; align-items: flex-start; gap: 20rpx; flex: 1;}
+.cost-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; background: linear-gradient(135deg, #10b981, #0d9488); display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #fff; font-weight: 700; flex-shrink: 0; }
+.p-info { flex: 1; margin-top: 4rpx; }
+.cost-name { font-size: 30rpx; font-weight: 600; color: #111827; display: block; }
+.p-sub { font-size: 22rpx; color: #9ca3af; display: block; margin-top: 6rpx; }
+.paid-text { color: #3b82f6; }
+.cost-right { text-align: right; margin-top: 4rpx; }
+.cost-total { font-size: 22rpx; color: #9ca3af; display: block; }
+.cost-actual { font-size: 30rpx; font-weight: 700; display: block; margin-top: 6rpx; }
+.text-collect { color: #ef4444; }
+.text-pay { color: #10b981; }
+
+/* 时间段 */
+.slot-item { background: #f9fafb; border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; }
+.slot-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.slot-time { font-size: 30rpx; font-weight: 700; color: #111827; }
+.slot-cost { font-size: 30rpx; font-weight: 700; color: #10b981; }
+.slot-sub { font-size: 24rpx; color: #6b7280; display: block; margin-top: 6rpx; }
+
+/* 底部提示 */
+.footer-tip { text-align: center; padding: 40rpx 24rpx; color: #d1d5db; font-size: 22rpx; line-height: 1.8; }
+.footer-sub { display: block; font-size: 20rpx; color: #e5e7eb; margin-top: 4rpx; }

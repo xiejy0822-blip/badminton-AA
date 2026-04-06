@@ -1,0 +1,35 @@
+/* pages/history/history.wxss */
+.container { min-height: 100vh; background: #f0fdf4; }
+.empty-card { margin-top: -40rpx; }
+.empty-icon { font-size: 100rpx; display: block; text-align: center; margin-bottom: 16rpx; }
+.empty-text { font-size: 32rpx; font-weight: 600; color: #374151; }
+.empty-hint { font-size: 26rpx; color: #9ca3af; margin-top: 8rpx; }
+
+/* 记录卡片 */
+.record-card {
+  margin-top: 0;
+  padding: 32rpx 36rpx;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.record-card:first-of-type { margin-top: -40rpx; }
+
+.record-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20rpx; }
+.record-date { font-size: 30rpx; font-weight: 700; color: #111827; }
+.record-note { font-size: 24rpx; color: #6b7280; margin-top: 8rpx; }
+.record-amount { font-size: 44rpx; font-weight: 800; color: #10b981; }
+
+/* 参与者速览 */
+.participants-row { display: flex; flex-wrap: wrap; gap: 16rpx; padding: 20rpx 0; }
+.mini-card { display: flex; flex-direction: column; align-items: center; gap: 6rpx; background: #f0fdf4; border-radius: 20rpx; padding: 16rpx 20rpx; min-width: 120rpx; }
+.mini-avatar { width: 52rpx; height: 52rpx; border-radius: 50%; background: linear-gradient(135deg, #10b981, #0d9488); display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: #fff; font-weight: 700; }
+.mini-name { font-size: 22rpx; font-weight: 500; color: #374151; }
+.mini-amount { font-size: 22rpx; font-weight: 600; }
+.collect { color: #ef4444; }
+.pay { color: #10b981; }
+
+/* 底部信息 */
+.record-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16rpx; }
+.footer-meta { display: flex; gap: 24rpx; }
+.meta-text { font-size: 24rpx; color: #9ca3af; }
+.detail-btn-link { font-size: 26rpx; color: #10b981; font-weight: 600; }

@@ -1,0 +1,196 @@
+<!-- pages/timeslots/timeslots.wxml -->
+<view class="container">
+  <view class="page-header">
+    <view class="title">⏰ 时间段管理</view>
+    <view class="subtitle">添加打球时间段和参与人员</view>
+  </view>
+
+  <!-- 提示：需要先完成基础设置 -->
+  <view class="card warn-card" wx:if="{{courtRates.length === 0 || shuttlecocks.length === 0}}">
+    <text class="warn-text">⚠️ 请先在「基础设置」中添加场地费用和羽毛球型号</text>
+  </view>
+
+  <!-- 添加时间段按钮 -->
+  <view class="card top-card" wx:else>
+    <button class="btn-primary full-btn" bindtap="showAddForm">
+      + 添加时间段
+    </button>
+  </view>
+
+  <!-- 时间段列表 -->
+  <view wx:if="{{timeSlots.length > 0}}">
+    <view wx:for="{{timeSlots}}" wx:key="id" class="card timeslot-card">
+      <!-- 卡片头 -->
+      <view class="ts-header">
+        <view class="ts-time-badge">
+          <text class="ts-time">{{item.startHour}}:00 - {{item.endHour}}:00</text>
+          <text class="ts-duration">{{item.endHour - item.startHour}}小时</text>
+        </view>
+        <view class="ts-actions">
+          <view class="icon-btn edit-btn" data-id="{{item.id}}" bindtap="editSlot">✏️</view>
+          <view class="icon-btn del-btn" data-id="{{item.id}}" bindtap="deleteSlot">🗑️</view>
+        </view>
+      </view>
+
+      <!-- 场地信息 -->
+      <view class="ts-row">
+        <text class="ts-label">🏟️ 场地</text>
+        <text class="ts-value">{{item.courtRateName}} × {{item.courtCount}}片</text>
+      </view>
+
+      <!-- 羽毛球信息 -->
+      <view class="ts-row" wx:if="{{item.shuttlecockSummary}}">
+        <text class="ts-label">🏸 用球</text>
+        <text class="ts-value">{{item.shuttlecockSummary}}</text>
+      </view>
+
+      <!-- 参与人员 -->
+      <view class="ts-participants">
+        <text class="ts-label">👥 参与者</text>
+        <view class="participants-tags">
+          <view wx:for="{{item.participantTags}}" wx:key="name" wx:for-item="tag"
+                class="p-tag {{tag.tagClass}}">
+            <text>{{tag.name}}</text>
+            <text wx:if="{{tag.ratioText}}" class="tag-ratio">{{tag.ratioText}}</text>
+            <text wx:if="{{tag.paidText}}" class="tag-paid">{{tag.paidText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card empty-state" wx:elif="{{courtRates.length > 0}}">
+    <text>暂无时间段，点击上方按钮开始添加</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<!-- ===== 添加/编辑时间段 底部弹出表单 ===== -->
+<view class="sheet-mask" wx:if="{{showForm}}" bindtap="cancelForm"></view>
+<view class="bottom-sheet" wx:if="{{showForm}}">
+  <view class="sheet-handle"></view>
+  <view class="sheet-title">{{editingId ? '编辑时间段' : '添加时间段'}}</view>
+
+  <scroll-view scroll-y class="sheet-scroll">
+
+    <!-- 时间选择 -->
+    <view class="form-section">
+      <view class="form-row">
+        <view class="form-col">
+          <text class="form-label">开始时间</text>
+          <picker mode="selector" range="{{hourOptions}}" value="{{form.startHourIdx}}"
+                  bindchange="onStartHourChange">
+            <view class="picker-view">
+              <text>{{hourOptions[form.startHourIdx]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-col">
+          <text class="form-label">结束时间</text>
+          <picker mode="selector" range="{{hourOptions}}" value="{{form.endHourIdx}}"
+                  bindchange="onEndHourChange">
+            <view class="picker-view">
+              <text>{{hourOptions[form.endHourIdx]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-col">
+          <text class="form-label">场地数量</text>
+          <input class="input-field" type="number" placeholder="如：2"
+                 value="{{form.courtCount}}" bindinput="onCourtCountInput"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- 场地选择 -->
+    <view class="form-section">
+      <text class="form-label">选择场地</text>
+      <picker mode="selector" range="{{courtRateNames}}" value="{{form.courtRateIdx}}"
+              bindchange="onCourtRateChange">
+        <view class="picker-view">
+          <text>{{courtRateNames[form.courtRateIdx]}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 羽毛球消耗 -->
+    <view class="form-section">
+      <view class="section-row">
+        <text class="form-label">羽毛球消耗</text>
+        <button class="btn-sm" bindtap="addShuttlecockRow">+ 添加球</button>
+      </view>
+      <view wx:if="{{form.shuttlecockConsumptions.length === 0}}" class="hint-box">
+        <text>点击"添加球"记录羽毛球消耗</text>
+      </view>
+      <view wx:for="{{form.shuttlecockConsumptions}}" wx:key="index" class="sc-row">
+        <picker mode="selector" range="{{shuttlecockNames}}" value="{{item.scIdx}}"
+                data-index="{{index}}" bindchange="onScTypeChange" class="sc-picker">
+          <view class="picker-view-sm">
+            <text>{{shuttlecockNames[item.scIdx]}}</text>
+          </view>
+        </picker>
+        <text class="sc-x">×</text>
+        <input class="sc-count-input input-field" type="number" value="{{item.count}}"
+               data-index="{{index}}" bindinput="onScCountInput" placeholder="数量"/>
+        <view class="sc-del" data-index="{{index}}" bindtap="removeShuttlecockRow">✕</view>
+      </view>
+    </view>
+
+    <!-- 参与人员 - 从名单中选择 -->
+    <view class="form-section">
+      <text class="form-label">参与人员</text>
+      <view wx:if="{{allPlayers.length > 0}}" class="player-chips">
+        <view wx:for="{{allPlayers}}" wx:key="id" wx:for-item="p"
+              class="player-chip {{p.selected ? 'chip-selected' : 'chip-unselected'}}"
+              data-id="{{p.id}}" bindtap="togglePlayer">
+          <view class="chip-avatar {{p.selected ? 'avatar-selected' : ''}}">{{p.name[0]}}</view>
+          <text class="chip-name">{{p.name}}</text>
+          <text wx:if="{{p.selected}}" class="chip-check">✓</text>
+        </view>
+      </view>
+      <view wx:else class="hint-box">
+        <text>请先在「基础设置」中添加参与人员</text>
+      </view>
+    </view>
+
+    <!-- 参与比例 -->
+    <view class="form-section" wx:if="{{form.participantList.length > 0}}">
+      <text class="form-label">参与比例（0~100%）</text>
+      <view class="hint-box blue-hint">
+        <text>💡 全程参与=100%，中途加入=50%，只垫付不参与=0%</text>
+      </view>
+      <view wx:for="{{form.participantList}}" wx:key="name" wx:for-item="p" class="ratio-row">
+        <text class="ratio-name">{{p.name}}</text>
+        <slider class="ratio-slider" min="0" max="100" step="10" value="{{p.ratio}}"
+                data-name="{{p.name}}" bindchange="onRatioChange" block-size="32"
+                activeColor="#10b981"/>
+        <text class="ratio-pct">{{p.ratio}}%</text>
+      </view>
+    </view>
+
+    <!-- 场地垫付 -->
+    <view class="form-section" wx:if="{{form.participantList.length > 0 && form.selectedCourtRateId}}">
+      <text class="form-label">💰 场地费垫付（可选）</text>
+      <view class="hint-box">
+        <text>总场地费: ¥{{form.totalCourtFee}}</text>
+      </view>
+      <view wx:for="{{form.participantList}}" wx:key="name" wx:for-item="p" class="payer-row">
+        <text class="payer-name">{{p.name}}</text>
+        <input class="payer-input input-field" type="digit" placeholder="0.00"
+               value="{{p.paid}}" data-name="{{p.name}}" bindinput="onPaidInput"/>
+      </view>
+    </view>
+
+  </scroll-view>
+
+  <view class="sheet-footer">
+    <button class="btn-secondary sheet-btn" bindtap="cancelForm">取消</button>
+    <button class="btn-primary sheet-btn" bindtap="saveSlot">
+      {{editingId ? '更新' : '添加'}}
+    </button>
+  </view>
+</view>

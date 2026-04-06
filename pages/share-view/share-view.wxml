@@ -1,0 +1,86 @@
+<!-- pages/share-view/share-view.wxml -->
+
+<!-- 错误状态 -->
+<view class="container" wx:if="{{error}}">
+  <view class="error-state">
+    <text class="error-icon">😕</text>
+    <text class="error-title">无法加载费用信息</text>
+    <text class="error-hint">分享链接可能已失效，请让对方重新分享</text>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="container" wx:elif="{{!record}}">
+  <view class="error-state">
+    <text class="error-title">加载中...</text>
+  </view>
+</view>
+
+<!-- 正常内容 -->
+<view class="container" wx:else>
+  <!-- 顶部品牌栏 -->
+  <view class="brand-bar">
+    <text class="brand-icon">🏸</text>
+    <view class="brand-info">
+      <text class="brand-name">羽毛球AA计算器</text>
+      <text class="brand-sub">费用分享结果</text>
+    </view>
+  </view>
+
+  <!-- 活动信息 -->
+  <view class="card hero-card">
+    <text class="date-text">{{record.dateDisplay}}</text>
+    <text class="note-text" wx:if="{{record.notes}}">📝 {{record.notes}}</text>
+    <view class="total-box">
+      <text class="total-label">本次总费用</text>
+      <text class="total-value">¥{{record.total}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-item">👥 {{record.costs.length}} 人参与</text>
+      <text class="meta-item">人均 ¥{{record.avg}}</text>
+    </view>
+  </view>
+
+  <!-- 个人明细 -->
+  <view class="card">
+    <text class="section-title-text">👤 个人费用明细</text>
+    <view wx:for="{{record.costs}}" wx:key="name" wx:for-item="p" class="cost-row">
+      <view class="cost-left">
+        <view class="cost-avatar">{{p.name[0]}}</view>
+        <view class="p-info">
+          <text class="cost-name">{{p.name}}</text>
+          <!-- v2 分项明细 -->
+          <text class="p-sub" wx:if="{{p.courtCostStr}}">场地¥{{p.courtCostStr}} + 球费¥{{p.shuttlecockCostStr}}</text>
+          <text class="p-sub paid-text" wx:if="{{p.paidCourtFee > 0}}">垫付: ¥{{p.paidStr}}</text>
+        </view>
+      </view>
+      <view class="cost-right">
+        <text class="cost-total">应付 ¥{{p.total}}</text>
+        <text class="cost-actual {{p.isCollect ? 'text-collect' : 'text-pay'}}">
+          {{p.isCollect ? '收' : '给'}} ¥{{p.actualAmountStr}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间段详情 -->
+  <view class="card" wx:if="{{record.slotDetails && record.slotDetails.length > 0}}">
+    <text class="section-title-text">⏰ 时间段</text>
+    <view wx:for="{{record.slotDetails}}" wx:key="*this" wx:for-item="slot" class="slot-item">
+      <view class="slot-header">
+        <text class="slot-time">{{slot.startHour}}:00 – {{slot.endHour}}:00</text>
+        <text class="slot-cost">¥{{slot.totalCostStr}}</text>
+      </view>
+      <text class="slot-sub">场地: {{slot.courtRateName}} × {{slot.courtCount}}片</text>
+      <text class="slot-sub" wx:if="{{slot.shuttlecockSummary}}">用球: {{slot.shuttlecockSummary}}</text>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>此结果由「羽毛球AA计算器」生成</text>
+    <text class="footer-sub">下载小程序免费使用</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

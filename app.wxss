@@ -1,0 +1,220 @@
+/* ===== 全局色彩系统 & 通用样式 ===== */
+page {
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-primary-light: #d1fae5;
+  --color-secondary: #0d9488;
+  --color-blue: #3b82f6;
+  --color-purple: #8b5cf6;
+  --color-orange: #f97316;
+  --color-red: #ef4444;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 40rpx;
+  --shadow-sm: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8rpx 32rpx rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 16rpx 48rpx rgba(0, 0, 0, 0.14);
+  background-color: #f0fdf4;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: var(--color-gray-800);
+}
+
+/* ===== 通用卡片 ===== */
+.card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40rpx;
+  margin: 0 24rpx 24rpx;
+}
+
+/* ===== 按钮组 ===== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #10b981, #0d9488);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 24rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(16, 185, 129, 0.35);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
+  border-radius: var(--radius-md);
+  padding: 24rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-danger::after {
+  border: none;
+}
+
+/* ===== 输入框 ===== */
+.input-field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32rpx 28rpx;
+  border: 2rpx solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  background: var(--color-gray-50);
+  font-size: 28rpx;
+  color: var(--color-gray-800);
+  line-height: 1.5;
+  min-height: 88rpx;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+/* ===== 标签 / Badge ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 20rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.badge-green {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-blue {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-yellow {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-gray {
+  background: var(--color-gray-100);
+  color: var(--color-gray-500);
+  border: 1rpx solid var(--color-gray-200);
+}
+
+/* ===== 表单 label ===== */
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 12rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  color: var(--color-gray-400);
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  margin-top: 20rpx;
+}
+
+/* ===== 分割线 ===== */
+.divider {
+  height: 1rpx;
+  background: var(--color-gray-100);
+  margin: 24rpx 0;
+}
+
+/* ===== 页面顶部 Header ===== */
+.page-header {
+  background: linear-gradient(135deg, #10b981, #0d9488);
+  padding: 48rpx 40rpx 80rpx;
+}
+
+.page-header .title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.page-header .subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+/* ===== 底部安全区域 ===== */
+.safe-bottom {
+  height: 40rpx;
+}
+
+/* ===== Flex 工具类 ===== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.flex-1 { flex: 1; }
+.gap-16 { gap: 16rpx; }
+.gap-24 { gap: 24rpx; }
+
+/* ===== 文字工具类 ===== */
+.text-sm { font-size: 24rpx; }
+.text-base { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+.text-2xl { font-size: 44rpx; }
+.text-bold { font-weight: 700; }
+.text-semibold { font-weight: 600; }
+.text-primary { color: var(--color-primary); }
+.text-gray { color: var(--color-gray-500); }
+.text-red { color: var(--color-red); }
+.text-green { color: var(--color-primary-dark); }

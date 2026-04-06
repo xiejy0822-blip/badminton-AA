@@ -1,0 +1,89 @@
+<!-- pages/history-detail/history-detail.wxml -->
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="action-bar">
+    <button class="btn-export" bindtap="exportImage">
+      📷 导出图片
+    </button>
+    <button class="btn-share" open-type="share">
+      📬 分享结果
+    </button>
+    <button class="btn-delete" bindtap="deleteRecord">
+      🗑️ 删除
+    </button>
+  </view>
+
+  <!-- 详情卡片 -->
+  <view class="card detail-card" id="shareCard">
+    <view class="detail-header">
+      <view class="brand-row">
+        <text class="brand-icon">🏸</text>
+        <text class="brand-name">羽毛球AA计算器</text>
+      </view>
+      <text class="detail-date">{{record.dateDisplay}}</text>
+      <text class="detail-note" wx:if="{{record.notes}}">📝 {{record.notes}}</text>
+      <view class="total-amount-box">
+        <text class="total-label">本次总费用</text>
+        <text class="total-value">¥{{record.totalAmountStr}}</text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 个人明细 -->
+    <view class="section-head">👤 个人费用明细</view>
+    <view wx:for="{{record.participantCosts}}" wx:key="name" wx:for-item="p" class="p-row">
+      <view class="p-left">
+        <view class="p-avatar">{{p.name[0]}}</view>
+        <view class="p-info">
+          <text class="p-name">{{p.name}}</text>
+          <text class="p-sub">场地¥{{p.courtCostStr}} + 球费¥{{p.shuttlecockCostStr}}</text>
+          <text class="p-sub paid-text" wx:if="{{p.paidCourtFee > 0}}">垫付: ¥{{p.paidStr}}</text>
+        </view>
+      </view>
+      <view class="p-right">
+        <text class="should-pay">应付 ¥{{p.totalCostStr}}</text>
+        <text class="actual {{p.actualAmount >= 0 ? 'collect' : 'pay'}}">
+          {{p.actualAmount >= 0 ? '收' : '给'}} ¥{{p.actualAmountStr}}
+        </text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 时间段详情 -->
+    <view class="section-head">⏰ 时间段</view>
+    <view wx:for="{{record.slotDetails}}" wx:key="id" wx:for-item="slot" class="slot-item">
+      <view class="slot-header">
+        <text class="slot-time">{{slot.startHour}}:00 – {{slot.endHour}}:00</text>
+        <text class="slot-cost">¥{{slot.totalCostStr}}</text>
+      </view>
+      <text class="slot-sub">场地: {{slot.courtRateName}} × {{slot.courtCount}}片</text>
+      <text class="slot-sub" wx:if="{{slot.shuttlecockSummary}}">用球: {{slot.shuttlecockSummary}}</text>
+      <view class="slot-ps">
+        <view wx:for="{{slot.participantTags}}" wx:key="name" wx:for-item="tag"
+              class="p-tag-sm tag-{{tag.tagClass}}">
+          {{tag.name}}{{tag.ratioText ? ' ' + tag.ratioText : ''}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部水印 -->
+    <view class="watermark">由羽毛球AA计算器生成</view>
+  </view>
+
+  <!-- 隐藏 Canvas（用于导出图片） -->
+  <canvas canvas-id="exportCanvas" id="exportCanvas"
+          style="position:fixed;left:-9999px;top:-9999px;width:{{canvasW}}px;height:{{canvasH}}px;"
+          width="{{canvasW}}" height="{{canvasH}}">
+  </canvas>
+
+  <view wx:if="{{exporting}}" class="loading-mask">
+    <view class="loading-box">
+      <view class="loading-spinner"></view>
+      <text>正在生成图片...</text>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

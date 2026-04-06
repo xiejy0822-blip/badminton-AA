@@ -1,0 +1,167 @@
+<!-- pages/setup/setup.wxml -->
+<view class="container">
+  <!-- Page Header -->
+  <view class="page-header">
+    <view class="title">⚙️ 基础设置</view>
+    <view class="subtitle">配置参与人员、场地费用和羽毛球型号</view>
+  </view>
+
+  <!-- 参与人员管理 -->
+  <view class="card section-card">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="section-icon player-icon">👥</view>
+        <text class="text-xl text-bold">参与人员</text>
+      </view>
+      <button class="btn-add" bindtap="showAddPlayerModal">
+        <text>+ 添加</text>
+      </button>
+    </view>
+
+    <!-- 参与人员列表 -->
+    <view wx:if="{{players.length > 0}}" class="player-tags">
+      <view wx:for="{{players}}" wx:key="id" class="player-tag-row">
+        <view class="player-avatar">{{item.name[0]}}</view>
+        <text class="player-name">{{item.name}}</text>
+        <view class="action-btn delete-btn" data-id="{{item.id}}" bindtap="deletePlayer">🗑️</view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text>👥 暂无参与人员，点击"添加"开始配置</text>
+    </view>
+  </view>
+
+  <!-- 场地费用管理 -->
+  <view class="card section-card">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="section-icon court-icon">🏟️</view>
+        <text class="text-xl text-bold">场地费用</text>
+      </view>
+      <button class="btn-add" bindtap="showAddCourtModal">
+        <text>+ 添加</text>
+      </button>
+    </view>
+
+    <!-- 场地列表 -->
+    <view wx:if="{{courtRates.length > 0}}" class="item-list">
+      <view wx:for="{{courtRates}}" wx:key="id" class="rate-item">
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-price">¥{{item.hourlyRate}} / 片</view>
+        </view>
+        <view class="item-actions">
+          <view class="action-btn edit-btn" data-id="{{item.id}}" bindtap="editCourtRate">✏️</view>
+          <view class="action-btn delete-btn" data-id="{{item.id}}" bindtap="deleteCourtRate">🗑️</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text>🏸 暂无场地费用，点击"添加"开始配置</text>
+    </view>
+  </view>
+
+  <!-- 羽毛球型号管理 -->
+  <view class="card section-card">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="section-icon sc-icon">🏸</view>
+        <text class="text-xl text-bold">羽毛球型号</text>
+      </view>
+      <button class="btn-add" bindtap="showAddScModal">
+        <text>+ 添加</text>
+      </button>
+    </view>
+
+    <!-- 羽毛球列表 -->
+    <view wx:if="{{shuttlecocks.length > 0}}" class="item-list">
+      <view wx:for="{{shuttlecocks}}" wx:key="id" class="rate-item">
+        <view class="item-info">
+          <view class="item-name">{{item.brand}} {{item.model}}</view>
+          <view class="item-price">¥{{item.price}} / 个</view>
+        </view>
+        <view class="item-actions">
+          <view class="action-btn edit-btn" data-id="{{item.id}}" bindtap="editShuttlecock">✏️</view>
+          <view class="action-btn delete-btn" data-id="{{item.id}}" bindtap="deleteShuttlecock">🗑️</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text>🏸 暂无羽毛球型号，点击"添加"开始配置</text>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<!-- ===== 参与人员 添加 弹窗 ===== -->
+<view class="modal-mask" wx:if="{{showPlayerModal}}" bindtap="cancelPlayerModal"></view>
+<view class="modal" wx:if="{{showPlayerModal}}">
+  <view class="modal-header">
+    <text>添加参与人员</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="input-field" placeholder="可用逗号分隔添加多人，如：张三，李四" value="{{playerForm.name}}"
+             bindinput="onPlayerNameInput" />
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-secondary modal-btn" bindtap="cancelPlayerModal">取消</button>
+    <button class="btn-primary modal-btn" bindtap="savePlayer">保存</button>
+  </view>
+</view>
+
+<!-- ===== 场地费用 添加/编辑 弹窗 ===== -->
+<view class="modal-mask" wx:if="{{showCourtModal}}" bindtap="cancelCourtModal"></view>
+<view class="modal" wx:if="{{showCourtModal}}">
+  <view class="modal-header">
+    <text>{{editingCourtId ? '编辑场地费用' : '添加场地费用'}}</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-item">
+      <text class="form-label">场地名称</text>
+      <input class="input-field" placeholder="例如：羽毛球馆A" value="{{courtForm.name}}"
+             bindinput="onCourtNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">每片费用（元）</text>
+      <input class="input-field" type="digit" placeholder="例如：10" value="{{courtForm.hourlyRate}}"
+             bindinput="onCourtRateInput" />
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-secondary modal-btn" bindtap="cancelCourtModal">取消</button>
+    <button class="btn-primary modal-btn" bindtap="saveCourtRate">保存</button>
+  </view>
+</view>
+
+<!-- ===== 羽毛球型号 添加/编辑 弹窗 ===== -->
+<view class="modal-mask" wx:if="{{showScModal}}" bindtap="cancelScModal"></view>
+<view class="modal" wx:if="{{showScModal}}">
+  <view class="modal-header">
+    <text>{{editingScId ? '编辑羽毛球型号' : '添加羽毛球型号'}}</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-item">
+      <text class="form-label">品牌</text>
+      <input class="input-field" placeholder="例如：YONEX" value="{{scForm.brand}}"
+             bindinput="onScBrandInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">型号</text>
+      <input class="input-field" placeholder="例如：AS-30" value="{{scForm.model}}"
+             bindinput="onScModelInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">单价（元/个）</text>
+      <input class="input-field" type="digit" placeholder="例如：15.5" value="{{scForm.price}}"
+             bindinput="onScPriceInput" />
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="btn-secondary modal-btn" bindtap="cancelScModal">取消</button>
+    <button class="btn-primary modal-btn" bindtap="saveShuttlecock">保存</button>
+  </view>
+</view>

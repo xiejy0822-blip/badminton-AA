@@ -1,0 +1,52 @@
+{
+    "pages": [
+        "pages/setup/setup",
+        "pages/timeslots/timeslots",
+        "pages/calculate/calculate",
+        "pages/history/history",
+        "pages/history-detail/history-detail",
+        "pages/share-view/share-view"
+    ],
+    "tabBar": {
+        "color": "#6b7280",
+        "selectedColor": "#10b981",
+        "backgroundColor": "#ffffff",
+        "borderStyle": "white",
+        "list": [
+            {
+                "pagePath": "pages/setup/setup",
+                "text": "基础设置",
+                "iconPath": "assets/icons/setup.png",
+                "selectedIconPath": "assets/icons/setup-active.png"
+            },
+            {
+                "pagePath": "pages/timeslots/timeslots",
+                "text": "时间段",
+                "iconPath": "assets/icons/timeslot.png",
+                "selectedIconPath": "assets/icons/timeslot-active.png"
+            },
+            {
+                "pagePath": "pages/calculate/calculate",
+                "text": "费用计算",
+                "iconPath": "assets/icons/calculate.png",
+                "selectedIconPath": "assets/icons/calculate-active.png"
+            },
+            {
+                "pagePath": "pages/history/history",
+                "text": "历史记录",
+                "iconPath": "assets/icons/history.png",
+                "selectedIconPath": "assets/icons/history-active.png"
+            }
+        ]
+    },
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#10b981",
+        "navigationBarTitleText": "羽毛球AA计算器",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#f0fdf4"
+    },
+    "style": "v2",
+    "sitemapLocation": "sitemap.json",
+    "lazyCodeLoading": "requiredComponents"
+}
