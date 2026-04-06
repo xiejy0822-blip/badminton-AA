@@ -1,0 +1,51 @@
+<!-- pages/history/history.wxml -->
+<view class="container">
+  <view class="page-header">
+    <view class="title">📋 历史记录</view>
+    <view class="subtitle">共 {{gameRecords.length}} 条记录</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="card empty-card" wx:if="{{gameRecords.length === 0}}">
+    <view class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无历史记录</text>
+      <text class="empty-hint">完成费用计算后点击"保存"，即可在此查看</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:for="{{gameRecords}}" wx:key="id" class="card record-card" data-id="{{item.id}}" bindtap="goToDetail">
+    <!-- 记录头部 -->
+    <view class="record-header">
+      <view class="record-date-block">
+        <view class="record-date">{{item.dateDisplay}}</view>
+        <view class="record-note" wx:if="{{item.notes}}">📝 {{item.notes}}</view>
+      </view>
+      <view class="record-amount">¥{{item.totalAmountStr}}</view>
+    </view>
+
+    <!-- 参与者速览 -->
+    <view class="divider"></view>
+    <view class="participants-row">
+      <view wx:for="{{item.participantCosts}}" wx:key="name" wx:for-item="p" class="mini-card">
+        <view class="mini-avatar">{{p.name[0]}}</view>
+        <text class="mini-name">{{p.name}}</text>
+        <text class="mini-amount {{p.actualAmount >= 0 ? 'collect' : 'pay'}}">
+          {{p.actualAmount >= 0 ? '收' : '给'}}¥{{p.actualAmountStr}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="record-footer">
+      <view class="footer-meta">
+        <text class="meta-text">👥 {{item.participantCosts.length}}人参与</text>
+        <text class="meta-text">⏰ {{item.timeSlots.length}}个时间段</text>
+      </view>
+      <view class="detail-btn-link">查看详情 →</view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

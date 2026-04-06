@@ -1,0 +1,112 @@
+<!-- pages/calculate/calculate.wxml -->
+<view class="container">
+  <view class="page-header">
+    <view class="title">💰 费用计算</view>
+    <view class="subtitle">查看本次活动费用分摊</view>
+  </view>
+
+  <!-- 无数据提示 -->
+  <view class="card empty-card" wx:if="{{timeSlots.length === 0}}">
+    <view class="empty-state">
+      <text class="empty-icon">🏸</text>
+      <text class="empty-text">暂无时间段数据</text>
+      <text class="empty-hint">请先在「时间段」页面添加打球时间段</text>
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 活动信息 & 保存 -->
+    <view class="card info-card">
+      <view class="info-row">
+        <text class="form-label">📅 活动日期</text>
+        <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+          <view class="date-picker">
+            <text>{{currentDate}}</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="info-row" style="margin-top:24rpx">
+        <text class="form-label">📝 备注（可选）</text>
+        <input class="input-field notes-input" placeholder="例如：周末活动" value="{{notes}}"
+               bindinput="onNotesInput"/>
+      </view>
+      <button class="btn-primary save-btn" bindtap="saveRecord">
+        💾 保存到历史记录
+      </button>
+      <button class="btn-share" open-type="share">
+        📬 分享费用结果
+      </button>
+    </view>
+
+    <!-- 统计概览 -->
+    <view class="stats-grid card">
+      <view class="stat-item primary">
+        <text class="stat-label">总费用</text>
+        <text class="stat-value">¥{{totalAmount}}</text>
+      </view>
+      <view class="stat-item blue">
+        <text class="stat-label">参与人数</text>
+        <text class="stat-value">{{totalParticipants}}人</text>
+      </view>
+      <view class="stat-item purple">
+        <text class="stat-label">时间段数</text>
+        <text class="stat-value">{{timeSlots.length}}段</text>
+      </view>
+      <view class="stat-item orange">
+        <text class="stat-label">人均费用</text>
+        <text class="stat-value">¥{{avgAmount}}</text>
+      </view>
+    </view>
+
+    <!-- 个人费用明细 -->
+    <view class="card">
+      <view class="section-title-row">
+        <text class="section-title-text">👤 个人费用明细</text>
+      </view>
+
+      <!-- 表头 -->
+      <view class="table-header">
+        <text class="col-name">姓名</text>
+        <text class="col-num">场地费</text>
+        <text class="col-num">球费</text>
+        <text class="col-num">垫付</text>
+        <text class="col-final">实际收支</text>
+      </view>
+
+      <!-- 数据行 -->
+      <view wx:for="{{participantCosts}}" wx:key="name" class="table-row {{index % 2 === 0 ? 'row-even' : ''}}">
+        <view class="col-name">
+          <view class="avatar">{{item.name[0]}}</view>
+          <text class="p-name">{{item.name}}</text>
+        </view>
+        <text class="col-num">¥{{item.courtCostStr}}</text>
+        <text class="col-num">¥{{item.shuttlecockCostStr}}</text>
+        <text class="col-num paid-col">{{item.paidCourtFee > 0 ? '¥' + item.paidStr : '-'}}</text>
+        <view class="col-final">
+          <text class="{{item.actualAmount >= 0 ? 'amount-collect' : 'amount-pay'}}">
+            {{item.actualAmount >= 0 ? '收' : '给'}} ¥{{item.actualAmountStr}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间段详情 -->
+    <view class="card">
+      <view class="section-title-row">
+        <text class="section-title-text">⏰ 时间段详情</text>
+      </view>
+      <view wx:for="{{slotDetails}}" wx:key="id" class="slot-detail">
+        <view class="slot-time-bar">
+          <text class="slot-time">{{item.startHour}}:00–{{item.endHour}}:00</text>
+          <text class="slot-duration">{{item.duration}}h</text>
+          <text class="slot-total">¥{{item.totalCostStr}}</text>
+        </view>
+        <view class="slot-sub">场地: {{item.courtRateName}} × {{item.courtCount}}片 = ¥{{item.courtCostStr}}</view>
+        <view class="slot-sub" wx:if="{{item.shuttlecockSummary}}">用球: {{item.shuttlecockSummary}}</view>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </block>
+</view>
